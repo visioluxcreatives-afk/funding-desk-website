@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Funding Desk: a day-by-day compounding plan for traders</title>
+<meta name="description" content="Funding Desk turns your trading plan into a schedule: today's equity, risk, lot size and profit target. Log each trade and see how you compare with the plan.">
+<meta name="theme-color" content="#04412D">
+<link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Funding Desk: a day-by-day compounding plan for traders">
+<meta property="og:description" content="Today's equity, risk, lot size and target, from your own plan. Log each trade and compare.">
+<meta property="og:image" content="https://funding-desk-landing.netlify.app/og-image.png"><meta property="og:url" content="https://funding-desk-landing.netlify.app/"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#04412D;--green:#0B6B47;--mint:#E3F3EA;--paper:#F6F9F7;--ink:#111411;--mute:#55655C;--line:#D3E1D9;--lime:#A8F04F}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.12}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);max-width:20ch}
+p{max-width:62ch}
+.btn{display:inline-block;border-radius:40px;padding:14px 26px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.lime{background:var(--lime);color:#0a2a12}.btn.dark{background:var(--forest);color:#fff}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+
+/* hero */
+header.hero{background:linear-gradient(170deg,var(--green),var(--forest));color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 72px}
+nav{display:flex;align-items:center;gap:12px;padding-bottom:52px}
+nav img{width:40px;height:40px;border-radius:12px;display:block}
+nav b{font-weight:600;font-size:17px}
+nav .btn{margin-left:auto;padding:9px 18px;font-size:14px;background:rgba(255,255,255,.14);color:#fff}
+.hg{display:grid;gap:40px;align-items:center}.hg>*{min-width:0}
+.hero h1{font-size:clamp(2.3rem,7vw,4.1rem);max-width:13ch}
+.hero .lead{margin:22px 0 30px;font-size:clamp(1.02rem,2.2vw,1.2rem);color:#D4EBDD;max-width:46ch}
+.hero .sub{margin-top:14px;font-size:13px;color:#A9CBB9}
+@media(min-width:900px){.hg{grid-template-columns:1fr 1.08fr;gap:56px}}
+
+/* the ledger: the one memorable element */
+.ledger{background:#fff;color:var(--ink);border-radius:24px;padding:22px;box-shadow:0 24px 60px rgba(0,25,15,.35)}
+.ledger h2{font-size:1.05rem;letter-spacing:0;max-width:none;margin-bottom:4px}
+.ledger .hint{font-size:13px;color:var(--mute);margin-bottom:16px}
+.ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ctl label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+.ctl input{width:100%;font:inherit;font-size:15px;font-weight:500;color:var(--ink);background:var(--mint);border:1px solid transparent;border-radius:12px;padding:9px 10px}
+.tw{overflow-x:auto;margin:16px -6px 0}
+table{border-collapse:collapse;width:100%;min-width:430px;font-size:13px}
+th{font-weight:500;color:var(--mute);text-align:right;padding:6px}
+td{text-align:right;padding:7px 6px;border-top:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tr.today td{background:var(--mint);font-weight:600;color:var(--forest)}
+.ledger .sum{margin-top:14px;font-size:14px;max-width:none}
+.ledger .sum b{color:var(--green)}
+.ledger .fine{margin-top:6px;font-size:12px;color:var(--mute);max-width:none}
+
+/* sections */
+section{padding:84px 0}
+section+section{padding-top:0}
+.uses{display:grid;gap:0 48px;margin-top:36px}
+.uses div{border-top:2px solid var(--green);padding:18px 0 34px}
+.uses h3{font-size:1.15rem;margin-bottom:8px}.uses p{color:var(--mute)}
+@media(min-width:760px){.uses{grid-template-columns:1fr 1fr}}
+.days{list-style:none;padding:0;display:grid;gap:26px;margin-top:36px}
+.days li{border-top:1px solid var(--line);padding-top:16px}
+.days b{display:block;font-size:2rem;color:var(--green);line-height:1;margin-bottom:10px}
+.days h3{font-size:1.05rem;margin-bottom:6px}.days p{font-size:15px;color:var(--mute)}
+@media(min-width:760px){.days{grid-template-columns:repeat(4,1fr);gap:28px}}
+.ceil{background:var(--mint);padding:64px 0;margin-top:84px}
+section+.ceil{margin-top:0}
+.ceil h2{max-width:22ch}.ceil p{margin-top:18px;font-size:1.05rem}
+details{border-top:1px solid var(--line);padding:16px 0}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--green);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin-top:10px;color:var(--mute)}
+.faq{margin-top:28px;max-width:720px}
+.cta{background:var(--forest);color:#fff;padding:76px 0}
+.cta h2{max-width:18ch}.cta p{margin:16px 0 28px;color:#BFDACB}
+footer{padding:34px 0 46px;font-size:13px;color:var(--mute)}footer p{max-width:70ch}
+</style></head><body>
+<header class="hero"><div class="wrap">
+ <nav><img src="/logo.svg" alt="" width="40" height="40"><b>Funding Desk</b><a class="btn" href="https://funding-desk-vlc.netlify.app">Open the app</a></nav>
+ <div class="hg">
+  <div>
+   <h1>Know today's trade before you place it.</h1>
+   <p class="lead">Funding Desk turns your compounding plan into a schedule. Each trading day has an equity, a risk, a lot size and a profit target. Log your trades and see how you compare.</p>
+   <a class="btn lime" href="https://funding-desk-vlc.netlify.app">Open Funding Desk</a>
+   <p class="sub">Works in your browser. No account needed to start.</p>
+  </div>
+  <div class="ledger" id="ledger">
+   <h2>Try a plan</h2>
+   <p class="hint">Change the numbers. The first ten trading days update.</p>
+   <div class="ctl">
+    <div><label for="eq">Start equity ($)</label><input id="eq" type="number" inputmode="decimal" value="25000" min="100" max="1000000000"></div>
+    <div><label for="rk">Risk per day (%)</label><input id="rk" type="number" inputmode="decimal" step="0.1" value="2.5" min="0" max="100"></div>
+    <div><label for="pf">Target per day (%)</label><input id="pf" type="number" inputmode="decimal" step="0.1" value="5" min="0" max="100"></div>
+   </div>
+   <div class="tw"><table><thead><tr><th>Day</th><th>Equity</th><th>Risk</th><th>Lots</th><th>Target</th><th>End of day</th></tr></thead><tbody id="rows"></tbody></table></div>
+   <p class="sum" id="sum"></p>
+   <p class="fine">Lots = risk &divide; (25 pip stop &times; $10 per pip). Assumes every day reaches its target.</p>
+  </div>
+ </div>
+</div></header>
+
+<section><div class="wrap">
+ <h2>One plan, one journal, one lot calculator</h2>
+ <div class="uses">
+  <div><h3>A plan for every month</h3><p>Set trading days, risk %, profit % and withdrawals for each month. The app adds up each year into a net amount and your share of it.</p></div>
+  <div><h3>Lot size from your risk</h3><p>Dollar risk divided by stop loss and pip value, filled in from today's plan, with a short checklist to tick before you enter.</p></div>
+  <div><h3>A journal that shows your habits</h3><p>Record the result, your state of mind and whether you followed the plan. See your win rate, average R and the mood that costs you most.</p></div>
+  <div><h3>Your data, on any device</h3><p>Sign in and your plan and trades follow you. Or use it without an account and export a backup file after each payout.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>How a trading day goes</h2>
+ <ol class="days">
+  <li><b>1</b><h3>Open Home</h3><p>See today's planned equity, risk, lots and target.</p></li>
+  <li><b>2</b><h3>Size the trade</h3><p>The lot calculator fills in from the plan. Check the list, then enter.</p></li>
+  <li><b>3</b><h3>Log the result</h3><p>Each trade counts as the next day of your plan.</p></li>
+  <li><b>4</b><h3>Compare</h3><p>See your profit next to what the plan expected for the same days.</p></li>
+ </ol>
+</div></section>
+
+<div class="ceil"><div class="wrap">
+ <h2>The plan is a ceiling, not a forecast.</h2>
+ <p>A plan like this assumes every trading day reaches its target. One losing day sets you back, and trading carries a real risk of loss. Funding Desk shows the gap between the plan and your actual trades, so you see it early.</p>
+</div></div>
+
+<section style="padding-top:84px"><div class="wrap">
+ <h2>Questions</h2>
+ <div class="faq">
+  <details><summary>Do I need an account?</summary><p>No. Without an account your data stays in your browser. Sign in to save it to your account and use it on other devices.</p></details>
+  <details><summary>Does it connect to my broker or place trades?</summary><p>No. It is a planner and journal. You place trades in your own platform and log the result here.</p></details>
+  <details><summary>Can I change the plan?</summary><p>Yes. Every month has its own trading days, risk, profit target and withdrawal rule, and you can add or remove months.</p></details>
+  <details><summary>Where is my data kept?</summary><p>In your browser until you sign in. After that it is saved to your account on the app's database, and each account can only see its own data.</p></details>
+  <details><summary>Is this financial advice?</summary><p>No. Funding Desk is a planning and journaling tool. It does not tell you what to trade.</p></details>
+ </div>
+</div></section>
+
+<div class="cta"><div class="wrap">
+ <h2>Plan the next trading day.</h2>
+ <p>Open the app and your plan is ready to edit.</p>
+ <a class="btn lime" href="https://funding-desk-vlc.netlify.app">Open Funding Desk</a>
+</div></div>
+
+<footer><div class="wrap"><p>Trading leveraged products carries a high risk of loss and is not suitable for everyone. Funding Desk is a planning and journaling tool, not financial advice. Figures on this page are calculated from the numbers you enter and are not predictions.</p></div></footer>
+<script src="/site.js" defer></script>
+</body></html>

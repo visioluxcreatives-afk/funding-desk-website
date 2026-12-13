@@ -16,3 +16,18 @@
   ['#eq', '#rk', '#pf'].forEach(function (s) { $(s).addEventListener('input', render); });
   render();
 })();
+(function () {
+  var f = document.getElementById('join'); if (!f) return;
+  var msg = document.getElementById('jmsg'), btn = f.querySelector('button');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = f.email.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = 'Enter a valid email address.'; return; }
+    btn.disabled = true; msg.textContent = 'Saving...';
+    fetch('/api/join', { method: 'POST', headers: { 'content-type': 'application/json', 'x-requested-with': 'fundingdesk' }, body: JSON.stringify({ email: email }) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) { if (x.ok) { msg.textContent = 'Thanks. You are on the list.'; f.email.value = ''; } else { msg.textContent = x.j.error || 'Could not save your email. Try again.'; } })
+      .catch(function () { msg.textContent = 'No connection. Try again.'; })
+      .then(function () { btn.disabled = false; });
+  });
+})();

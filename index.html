@@ -77,6 +77,9 @@ details p{margin-top:10px;color:var(--mute)}
 .faq{margin-top:28px;max-width:720px}
 .cta{background:var(--forest);color:#fff;padding:76px 0}
 .cta h2{max-width:18ch}.cta p{margin:16px 0 28px;color:#BFDACB}
+.join{margin-top:44px;max-width:460px}.join label{display:block;font-size:14px;margin-bottom:8px;color:#D4EBDD}
+.join .row{display:flex;gap:10px;flex-wrap:wrap}.join input{flex:1 1 200px;min-width:0;font:inherit;border:0;border-radius:40px;padding:13px 18px;background:#fff;color:var(--ink)}
+.join button{border:0;cursor:pointer;font-family:inherit}.join p{margin:10px 0 0;font-size:14px;min-height:1.4em}
 footer{padding:34px 0 46px;font-size:13px;color:var(--mute)}footer p{max-width:70ch}
 </style></head><body>
 <header class="hero"><div class="wrap">
@@ -143,6 +146,11 @@ footer{padding:34px 0 46px;font-size:13px;color:var(--mute)}footer p{max-width:7
  <h2>Plan the next trading day.</h2>
  <p>Open the app and your plan is ready to edit.</p>
  <a class="btn lime" href="https://funding-desk-vlc.netlify.app">Open Funding Desk</a>
+ <form id="join" class="join" novalidate>
+  <label for="em">Get updates when new features arrive</label>
+  <div class="row"><input id="em" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"><button class="btn lime" type="submit">Send me updates</button></div>
+  <p id="jmsg" role="status" aria-live="polite"></p>
+ </form>
 </div></div>
 
 <footer><div class="wrap"><p>Trading leveraged products carries a high risk of loss and is not suitable for everyone. Funding Desk is a planning and journaling tool, not financial advice. Figures on this page are calculated from the numbers you enter and are not predictions.</p></div></footer>
